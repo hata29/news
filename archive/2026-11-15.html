@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Monday Brief | 2026年11月15日</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --fg: #0f1117;
+  --card-bg: #fff;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+  --highlight: rgba(250, 204, 21, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1117;
+    --fg: #f5f5f5;
+    --card-bg: #1a1d24;
+    --border: #2a2f3a;
+    --accent: #60a5fa;
+    --muted: #9ca3af;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+    --highlight: rgba(250, 204, 21, 0.28);
+  }
+}
+article[data-category="HR制度"] { --cat-color: #059669; --cat-bg: rgba(5, 150, 105, 0.10); }
+article[data-category="HR Tech"] { --cat-color: #9333ea; --cat-bg: rgba(147, 51, 234, 0.10); }
+article[data-category="SAP SF"] { --cat-color: #2563eb; --cat-bg: rgba(37, 99, 235, 0.10); }
+article[data-category="経営・組織"] { --cat-color: #ea580c; --cat-bg: rgba(234, 88, 12, 0.10); }
+article[data-category="AI動向"] { --cat-color: #0891b2; --cat-bg: rgba(8, 145, 178, 0.10); }
+article[data-category="世の中ニュース"] { --cat-color: #db2777; --cat-bg: rgba(219, 39, 119, 0.10); }
+@media (prefers-color-scheme: dark) {
+  article[data-category="HR制度"] { --cat-color: #34d399; --cat-bg: rgba(52, 211, 153, 0.18); }
+  article[data-category="HR Tech"] { --cat-color: #c084fc; --cat-bg: rgba(192, 132, 252, 0.18); }
+  article[data-category="SAP SF"] { --cat-color: #60a5fa; --cat-bg: rgba(96, 165, 250, 0.18); }
+  article[data-category="経営・組織"] { --cat-color: #fb923c; --cat-bg: rgba(251, 146, 60, 0.18); }
+  article[data-category="AI動向"] { --cat-color: #22d3ee; --cat-bg: rgba(34, 211, 238, 0.18); }
+  article[data-category="世の中ニュース"] { --cat-color: #f472b6; --cat-bg: rgba(244, 114, 182, 0.18); }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 16px;
+  line-height: 1.65;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+header {
+  padding: 8px 0 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--fg);
+  display: inline-block;
+  position: relative;
+}
+header h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 50px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+header .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 16px;
+}
+.meta-divider {
+  margin: 0 6px;
+  opacity: 0.5;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 0 14px;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+.filter-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+main { counter-reset: article-counter; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+article {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cat-color, var(--accent));
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  counter-increment: article-counter;
+  animation: fadeIn 0.4s ease-out;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+article::before {
+  content: counter(article-counter, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 700;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+}
+article h2 {
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  padding-right: 32px;
+}
+article h2 a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.15s ease;
+}
+article h2 a::after {
+  content: "↗";
+  display: inline-block;
+  font-size: 0.75em;
+  margin-left: 3px;
+  opacity: 0.65;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+article h2 a:hover {
+  border-bottom-color: var(--accent);
+}
+article h2 a:hover::after {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.cat {
+  display: inline-block;
+  background: var(--cat-bg, #e8f0fe);
+  color: var(--cat-color, var(--accent));
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  margin-right: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+article p {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+article p strong {
+  color: var(--fg);
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, var(--highlight) 60%);
+  padding: 0 1px;
+}
+article p.source-domain {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  margin: 16px 0;
+}
+.archive-list {
+  margin-top: 36px;
+  padding: 16px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.archive-list h3 {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+.archive-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.archive-list li a {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+}
+.archive-list li a:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Monday Brief</h1>
+<div class="meta">2026年11月15日<span class="meta-divider">·</span>16件<span class="meta-divider">·</span>約8分</div>
+</header>
+<nav class="filters">
+<button class="filter-btn active" data-filter="all">すべて</button>
+<button class="filter-btn" data-filter="HR制度">HR制度</button>
+<button class="filter-btn" data-filter="HR Tech">HR Tech</button>
+<button class="filter-btn" data-filter="SAP SF">SAP SF</button>
+<button class="filter-btn" data-filter="経営・組織">経営・組織</button>
+<button class="filter-btn" data-filter="AI動向">AI動向</button>
+<button class="filter-btn" data-filter="世の中ニュース">世の中ニュース</button>
+</nav>
+<main id="articles">
+<article data-category="SAP SF">
+  <h2><span class="cat">SAP SF</span><a href="https://news.sap.com/japan/2026/11/1111_sap-successfactors-2h-2026-release/" target="_blank" rel="noopener">🔥 SAP SuccessFactors「2H 2026」リリース、テーマは“Autonomous HCM”</a></h2>
+  <p>SAPは<strong>2026年11月13日</strong>、SuccessFactorsの最新リリースを提供開始。テーマは<strong>Autonomous HCM</strong>で、採用・配置・育成・給与計算の全領域にAIアシスタントを拡張し、新機能の<strong>Learning Assistant</strong>と<strong>Payroll Assistant</strong>が管理業務の自動化を進める。</p>
+  <p class="source-domain">news.sap.com</p>
+</article>
+<article data-category="SAP SF">
+  <h2><span class="cat">SAP SF</span><a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-members/2h-2026-release-highlights-of-successfactors-succession-management/ba-p/14501080" target="_blank" rel="noopener">🔥 Succession Managementに後継者リスト自動更新ジョブ</a></h2>
+  <p><strong>2H 2026</strong>リリースでSuccession Managementに新しいスケジュールジョブが追加され、後継者候補が実際にポジションへ就任した際、後継者リストを<strong>自動更新</strong>する機能が搭載された。手動メンテナンスの負担を減らし、サクセッションプランの精度維持を支援する。</p>
+  <p class="source-domain">community.sap.com</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://mag.smarthr.jp/hr/labor/hrnews_202611/" target="_blank" rel="noopener">🔥 確定拠出年金法・公益通報者保護法、12月施行へ</a></h2>
+  <p><strong>2026年12月</strong>、確定拠出年金（DC）の拠出限度額が月額<strong>6.2万円</strong>に引き上げられ、加入可能年齢も<strong>70歳未満</strong>に拡大。同時に<strong>公益通報者保護法</strong>改正で企業の通報対応に関する規制・罰則が強化され、就業規則見直しが必要になる。</p>
+  <p class="source-domain">mag.smarthr.jp</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://news.infoseek.co.jp/article/prtimes_000000097_000104930/" target="_blank" rel="noopener">🔥 タクトホーム、最大100万円の永年勤続表彰制度を新設</a></h2>
+  <p>タクトホームは<strong>2026年11月12日</strong>、長期勤続者に最大<strong>100万円</strong>の報奨金と特別休暇を付与する「永年勤続表彰制度」の新設を発表。従業員の定着・エンゲージメント強化を狙った人事制度改定の一例。</p>
+  <p class="source-domain">news.infoseek.co.jp</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://ascii.jp/elem/000/004/448/4448255/" target="_blank" rel="noopener">🔥 リスキリング助成金、汎用的なAI研修が対象外に</a></h2>
+  <p><strong>令和8年8月</strong>の制度改正により、汎用的な生成AI研修はリスキリング助成金の対象外となった。職務に間接的に必要な知識・技能や職業人として共通に必要な研修も、DX関連であっても<strong>助成対象外</strong>となり、企業は研修設計の見直しを迫られている。</p>
+  <p class="source-domain">ascii.jp</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://www.prnewswire.com/news-releases/visier-customers-report-over-350m-in-workforce-savings-in-just-the-last-year-as-company-unveils-new-talent-management-operating-model-302915351.html" target="_blank" rel="noopener">🔥 Visier、新タレントマネジメント運用モデルを発表</a></h2>
+  <p>ピープルアナリティクス大手<strong>Visier</strong>はHR Tech 2026で新しい「タレントマネジメント運用モデル」を発表。顧客企業は直近1年で合計<strong>3.5億ドル（約350億円）</strong>超の人件費を削減したと報告し、AI活用による人員配置最適化の効果を示した。</p>
+  <p class="source-domain">prnewswire.com</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://www.globenewswire.com/news-release/2026/11/12/3402059/0/en/study-suggests-overlooked-talent-reconsidered-for-promotion-after-ai-review.html" target="_blank" rel="noopener">🔥 HR担当者の73%、AIの助言でマネージャーの人事判断に異議</a></h2>
+  <p>HRソフト<strong>HiBob</strong>の調査（<strong>2026年11月12日</strong>公表）によると、HR担当者の<strong>73%</strong>がAIから得た情報でマネージャーの人事判断に異議を申し立てた経験あり。AI活用企業の<strong>57%</strong>で、当初昇進対象から外れていた従業員が再評価の末に候補へ加わった。</p>
+  <p class="source-domain">globenewswire.com</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://prtimes.jp/main/html/rd/p/000000008.000075423.html" target="_blank" rel="noopener">🔥 「人事のAI・DX文化祭2026」渋谷で開催</a></h2>
+  <p>一般社団法人ピープルアナリティクス＆HRテクノロジー協会は<strong>2026年11月9日・10日</strong>、「人事のAI・DX文化祭2026」を渋谷ストリームホールで開催。大手企業人事部門によるAI活用事例が共有され、新テーマとして<strong>ブレインサイエンス</strong>や<strong>スポーツアナリティクス</strong>も追加された。</p>
+  <p class="source-domain">prtimes.jp</p>
+</article>
+<article data-category="AI動向">
+  <h2><span class="cat">AI動向</span><a href="https://techcrunch.com/2026/11/10/anthropic-launches-claude-meetings-to-turn-workplace-discussions-into-plans-and-tasks/" target="_blank" rel="noopener">🔥 Anthropic、会議AI「Claude Meetings」など新機能を発表</a></h2>
+  <p>Anthropicは<strong>2026年11月10日</strong>、ビデオ会議にClaudeを参加させ議事をドラフト化する「<strong>Claude Meetings</strong>」ベータを発表。あわせて「Claude Whiteboards」「Claude Sheets」も公開し、オフィス業務全体をAIが支援する方向性を強めた。Team・Enterprise契約者向け。</p>
+  <p class="source-domain">techcrunch.com</p>
+</article>
+<article data-category="AI動向">
+  <h2><span class="cat">AI動向</span><a href="https://realsound.jp/tech/2026/11/post-2580671.html" target="_blank" rel="noopener">🔥 OpenAI、企業向け「Businesses in ChatGPT」をベータ公開</a></h2>
+  <p>OpenAIは<strong>2026年11月10日</strong>（米国時間）、企業がChatGPT上で自社情報を管理し顧客対応できる「<strong>Businesses in ChatGPT</strong>」をベータ発表。企業は登録・認証を行い、顧客からの質問に自動応答する<strong>ビジネスエージェント</strong>を作成できるようになる。</p>
+  <p class="source-domain">realsound.jp</p>
+</article>
+<article data-category="AI動向">
+  <h2><span class="cat">AI動向</span><a href="https://ai-revolution.co.jp/media/eu-ai-act-enforcement-2026/" target="_blank" rel="noopener">EU AI法、罰則付き規制が段階適用へ</a></h2>
+  <p>EU AI法は<strong>2026年8月2日</strong>から生成AIの透明性義務などが適用開始済み。<strong>2026年12月2日</strong>には新たな禁止類型も発効予定で、高リスクAIシステムやGPAIモデルをEU市場に提供する日本企業も対応が必要になる。</p>
+  <p class="source-domain">ai-revolution.co.jp</p>
+</article>
+<article data-category="経営・組織">
+  <h2><span class="cat">経営・組織</span><a href="https://note.com/msc_ms/n/n7ef0d11e4841" target="_blank" rel="noopener">1on1の形骸化とホリゾンタル・リーダーシップへの注目</a></h2>
+  <p>2026年のリーダーシップトレンドとして、上下関係ではなく横の連携を重視する「<strong>ホリゾンタル・リーダーシップ</strong>」が注目されている。1on1導入企業が広がる一方、「雑談で終わる」「上司が話す場になる」といった<strong>形骸化</strong>が課題として指摘される。</p>
+  <p class="source-domain">note.com</p>
+</article>
+<article data-category="経営・組織">
+  <h2><span class="cat">経営・組織</span><a href="https://jinjibu.jp/hr-conference/202611/program.php?g%5B%5D=4" target="_blank" rel="noopener">スキルベース組織への転換、スキルタクソノミー策定が焦点</a></h2>
+  <p>「日本の人事部 HRカンファレンス2026-秋-」（<strong>11月19日</strong>開催）では、ジョブ型のその先として<strong>スキルベース組織</strong>への移行が主要テーマに。人材を職務でなく保有スキルで可視化する「<strong>スキルタクソノミー</strong>」の策定手法が取り上げられる。</p>
+  <p class="source-domain">jinjibu.jp</p>
+</article>
+<article data-category="世の中ニュース">
+  <h2><span class="cat">世の中ニュース</span><a href="https://news.yahoo.co.jp/articles/c60d3917fe463d2d17d2dacf125d44bf5ea53fc9" target="_blank" rel="noopener">🔥 防衛費、2027〜31年度で60兆円規模に</a></h2>
+  <p>日本政府は<strong>2027〜2031年度</strong>の防衛費総額を<strong>60兆円規模</strong>とする方向で調整に入ったと<strong>2026年11月13日</strong>報道された。現行計画（23〜27年度、約43兆円）から大幅増だが、財源確保のための大幅増税は回避する方針。</p>
+  <p class="source-domain">news.yahoo.co.jp</p>
+</article>
+<article data-category="世の中ニュース">
+  <h2><span class="cat">世の中ニュース</span><a href="https://www.nikkei.com/article/DGXZQOGN140CS0U6A111C2000000/" target="_blank" rel="noopener">🔥 米中ロ首脳、11月19日に史上初の3者会談へ</a></h2>
+  <p>米ホワイトハウスは<strong>2026年11月13日</strong>、トランプ氏・習近平氏・プーチン氏による史上初の米中ロ3者首脳会談を<strong>11月19日</strong>に中国・深センで開催すると発表。<strong>核兵器削減</strong>が主要議題となる見通しで、ウクライナ問題は議題にしない方針。</p>
+  <p class="source-domain">nikkei.com</p>
+</article>
+<article data-category="世の中ニュース">
+  <h2><span class="cat">世の中ニュース</span><a href="https://fx.minkabu.jp/news/384469" target="_blank" rel="noopener">🔥 円安が160円の節目に接近、介入警戒で伸び悩み</a></h2>
+  <p><strong>2026年11月</strong>第2週、ドル円は一時<strong>160.19円</strong>まで下落し節目の160円に接近したが、政府・日銀の<strong>為替介入への警戒感</strong>から売りに押された。日経平均は週末<strong>61,142円</strong>で取引を終えた。</p>
+  <p class="source-domain">fx.minkabu.jp</p>
+</article>
+</main>
+<div id="empty-state" class="empty-state" style="display:none">該当するカテゴリの記事はありません</div>
+<aside class="archive-list"><h3>📅 過去のダイジェスト</h3><ul><li><a href="archive/2026-11-10.html">2026年11月10日</a></li><li><a href="archive/2026-11-03.html">2026年11月03日</a></li><li><a href="archive/2026-11-01.html">2026年11月01日</a></li><li><a href="archive/2026-09-14.html">2026年09月14日</a></li><li><a href="archive/2026-09-07.html">2026年09月07日</a></li><li><a href="archive/2026-09-05.html">2026年09月05日</a></li><li><a href="archive/2026-08-31.html">2026年08月31日</a></li><li><a href="archive/2026-08-30.html">2026年08月30日</a></li><li><a href="archive/2026-07-06.html">2026年07月06日</a></li><li><a href="archive/2026-06-14.html">2026年06月14日</a></li></ul></aside>
+<footer>
+<p>Updated 2026年11月15日 · Generated by Claude Code</p>
+</footer>
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var filter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var visible = 0;
+    document.querySelectorAll('article').forEach(function(a) {
+      var show = filter === 'all' || a.dataset.category === filter;
+      a.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('empty-state').style.display = visible === 0 ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
