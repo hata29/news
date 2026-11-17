@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Monday Brief | 2026年11月17日</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --fg: #0f1117;
+  --card-bg: #fff;
+  --border: #e5e7eb;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.10);
+  --radius: 14px;
+  --highlight: rgba(250, 204, 21, 0.4);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1117;
+    --fg: #f5f5f5;
+    --card-bg: #1a1d24;
+    --border: #2a2f3a;
+    --accent: #60a5fa;
+    --muted: #9ca3af;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.55);
+    --highlight: rgba(250, 204, 21, 0.28);
+  }
+}
+article[data-category="HR制度"] { --cat-color: #059669; --cat-bg: rgba(5, 150, 105, 0.10); }
+article[data-category="HR Tech"] { --cat-color: #9333ea; --cat-bg: rgba(147, 51, 234, 0.10); }
+article[data-category="SAP SF"] { --cat-color: #2563eb; --cat-bg: rgba(37, 99, 235, 0.10); }
+article[data-category="経営・組織"] { --cat-color: #ea580c; --cat-bg: rgba(234, 88, 12, 0.10); }
+article[data-category="AI動向"] { --cat-color: #0891b2; --cat-bg: rgba(8, 145, 178, 0.10); }
+article[data-category="世の中ニュース"] { --cat-color: #db2777; --cat-bg: rgba(219, 39, 119, 0.10); }
+@media (prefers-color-scheme: dark) {
+  article[data-category="HR制度"] { --cat-color: #34d399; --cat-bg: rgba(52, 211, 153, 0.18); }
+  article[data-category="HR Tech"] { --cat-color: #c084fc; --cat-bg: rgba(192, 132, 252, 0.18); }
+  article[data-category="SAP SF"] { --cat-color: #60a5fa; --cat-bg: rgba(96, 165, 250, 0.18); }
+  article[data-category="経営・組織"] { --cat-color: #fb923c; --cat-bg: rgba(251, 146, 60, 0.18); }
+  article[data-category="AI動向"] { --cat-color: #22d3ee; --cat-bg: rgba(34, 211, 238, 0.18); }
+  article[data-category="世の中ニュース"] { --cat-color: #f472b6; --cat-bg: rgba(244, 114, 182, 0.18); }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  margin: 0;
+  padding: 16px;
+  line-height: 1.65;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-bottom: 60px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+header {
+  padding: 8px 0 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 18px;
+}
+header h1 {
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--fg);
+  display: inline-block;
+  position: relative;
+}
+header h1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 50px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+header .meta {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 16px;
+}
+.meta-divider {
+  margin: 0 6px;
+  opacity: 0.5;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 6px 0 14px;
+  margin-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+.filters::-webkit-scrollbar { display: none; }
+.filter-btn {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: inherit;
+  transition: all 0.18s ease;
+}
+.filter-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.filter-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+main { counter-reset: article-counter; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+article {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--cat-color, var(--accent));
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  counter-increment: article-counter;
+  animation: fadeIn 0.4s ease-out;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+article:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+article::before {
+  content: counter(article-counter, decimal-leading-zero);
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-weight: 700;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.05em;
+  opacity: 0.65;
+}
+article h2 {
+  font-size: 1.1rem;
+  margin: 0 0 10px;
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  padding-right: 32px;
+}
+article h2 a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.15s ease;
+}
+article h2 a::after {
+  content: "↗";
+  display: inline-block;
+  font-size: 0.75em;
+  margin-left: 3px;
+  opacity: 0.65;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+article h2 a:hover {
+  border-bottom-color: var(--accent);
+}
+article h2 a:hover::after {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.cat {
+  display: inline-block;
+  background: var(--cat-bg, #e8f0fe);
+  color: var(--cat-color, var(--accent));
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  margin-right: 8px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  vertical-align: 2px;
+}
+article p {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: var(--fg);
+}
+article p strong {
+  color: var(--fg);
+  font-weight: 700;
+  background: linear-gradient(transparent 60%, var(--highlight) 60%);
+  padding: 0 1px;
+}
+article p.source-domain {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  background: var(--bg);
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  letter-spacing: 0.02em;
+}
+.empty-state {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  margin: 16px 0;
+}
+.archive-list {
+  margin-top: 36px;
+  padding: 16px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.archive-list h3 {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+.archive-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.archive-list li a {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  transition: all 0.15s ease;
+}
+.archive-list li a:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+footer {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Monday Brief</h1>
+<div class="meta">2026年11月17日<span class="meta-divider">·</span>15件<span class="meta-divider">·</span>約8分</div>
+</header>
+<nav class="filters">
+<button class="filter-btn active" data-filter="all">すべて</button>
+<button class="filter-btn" data-filter="HR制度">HR制度</button>
+<button class="filter-btn" data-filter="HR Tech">HR Tech</button>
+<button class="filter-btn" data-filter="SAP SF">SAP SF</button>
+<button class="filter-btn" data-filter="経営・組織">経営・組織</button>
+<button class="filter-btn" data-filter="AI動向">AI動向</button>
+<button class="filter-btn" data-filter="世の中ニュース">世の中ニュース</button>
+</nav>
+<main id="articles">
+<article data-category="SAP SF">
+  <h2><span class="cat">SAP SF</span><a href="https://news.sap.com/japan/2026/11/1111_sap-successfactors-2h-2026-release/" target="_blank" rel="noopener">🔥 SAP SuccessFactors、2H 2026リリースが本番環境へ適用</a></h2>
+  <p>SAP SuccessFactorsの<strong>2H 2026リリース</strong>が<strong>2026年11月13日</strong>に本番適用開始。給与計算を支援する<strong>Payroll Assistant</strong>や学習・スキル開発を統合する<strong>Learning Assistant</strong>、組織変更をシミュレーションする新ワークスペースが追加された。</p>
+  <p class="source-domain">news.sap.com</p>
+</article>
+<article data-category="SAP SF">
+  <h2><span class="cat">SAP SF</span><a href="https://sapinsider.org/articles/new-joule-agents-coming-to-bolster-ai-in-sap-successfactors/" target="_blank" rel="noopener">🔥 SAP、Joule HRエージェント5種を2H 2026リリースでGA展開</a></h2>
+  <p><strong>Joule HRエージェント</strong>5種（Performance & Goals、Career & Talent Development、People Intelligence、HR Service、Payroll）が、<strong>2026年11月13〜15日</strong>の本番ロールアウトで標準提供範囲に拡大。SAPは<strong>「自律型HCM」</strong>への転換を掲げる。</p>
+  <p class="source-domain">sapinsider.org</p>
+</article>
+<article data-category="SAP SF">
+  <h2><span class="cat">SAP SF</span><a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-members/2h-2026-release-highlights-of-successfactors-succession-management/ba-p/14501080" target="_blank" rel="noopener">SAP SuccessFactors、後継者管理にプレゼン連携と自動更新機能を追加</a></h2>
+  <p>2H 2026リリースで<strong>Succession Management</strong>が強化。<strong>Presentation</strong>のライブスライド上から離脱せずタレントプールへ人材追加が可能になり、後継者が実際にポジションへ就任した際に候補者指名を<strong>自動更新</strong>するジョブも新設された。</p>
+  <p class="source-domain">community.sap.com</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://peoplex.jp/news/20261020" target="_blank" rel="noopener">PeopleX、配属・育成・評価を一元支援する「AIタレントインテリジェンス」発表</a></h2>
+  <p>PeopleXは人的資本の一次データを基に配属からマネジメントまでの意思決定をAIが支援する<strong>「AIタレントインテリジェンス」</strong>プラットフォームを発表。新サービス<strong>「PeopleX AIアセスメント&ラーニング」</strong>は<strong>2026年11月</strong>提供開始予定。</p>
+  <p class="source-domain">peoplex.jp</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://hrzine.jp/article/detail/7624" target="_blank" rel="noopener">管理職の過半数がピープルマネジメントで生成AIを活用中、週5日以上も1割超</a></h2>
+  <p>リクルートマネジメントソリューションズの調査で、メンバーを持つ管理職の<strong>53.7%</strong>がマネジメント業務に生成AIを活用していると回答。<strong>10.9%</strong>は週5日以上の高頻度利用で、現場への浸透が進む実態が明らかになった。</p>
+  <p class="source-domain">hrzine.jp</p>
+</article>
+<article data-category="HR Tech">
+  <h2><span class="cat">HR Tech</span><a href="https://hrzine.jp/news/detail/8223" target="_blank" rel="noopener">🔥 ピープルアナリティクス&HRテクノロジー協会、「人事のAI・DX文化祭2026」開催</a></h2>
+  <p>ピープルアナリティクス&HRテクノロジー協会は<strong>2026年11月9〜10日</strong>の2日間、「人事のAI・DX文化祭2026」を開催。AI活用、人的資本経営、タレントマネジメント、エンゲージメントなど幅広いテーマを扱った。</p>
+  <p class="source-domain">hrzine.jp</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://mag.smarthr.jp/hr/labor/hrnews_202611/" target="_blank" rel="noopener">🔥 12月施行の確定拠出年金法・公益通報者保護法改正、人事の対応ポイント</a></h2>
+  <p>2026年12月には<strong>確定拠出年金法</strong>と<strong>公益通報者保護法</strong>の改正が施行予定。いずれも就業規則や社内運用の見直しに直結するため、年末調整や冬季賞与対応と並行した早期準備が求められる。</p>
+  <p class="source-domain">mag.smarthr.jp</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://officenomikata.jp/news/17648/" target="_blank" rel="noopener">日本企業の「ジョブ型雇用」導入率は約2割、1000人以上企業は36%に上昇</a></h2>
+  <p>JACリクルートメントの調査で、<strong>ジョブ型雇用</strong>の導入率は全体で<strong>21.8%</strong>（前年比+2.0pt）。従業員<strong>1,000人以上</strong>の企業では<strong>36.0%</strong>（前年比+6.5pt）まで上昇し、大企業での浸透が加速している。</p>
+  <p class="source-domain">officenomikata.jp</p>
+</article>
+<article data-category="HR制度">
+  <h2><span class="cat">HR制度</span><a href="https://www.jiji.com/jc/article?k=2026090300968&g=flash" target="_blank" rel="noopener">2026年度最低賃金、全国平均1,177円に改定——発効は12月2日まで順次</a></h2>
+  <p>厚生労働省は<strong>2026年度</strong>の最低賃金が全国加重平均で前年度比<strong>56円増の1,177円</strong>になると公表。東京都が最高の<strong>1,280円</strong>で、改定の発効は都道府県ごとに<strong>12月2日</strong>までに順次完了する。</p>
+  <p class="source-domain">jiji.com</p>
+</article>
+<article data-category="経営・組織">
+  <h2><span class="cat">経営・組織</span><a href="https://note.com/msc_ms/n/n7ef0d11e4841" target="_blank" rel="noopener">2026年の重要リーダーシップトレンド、縦の指導から「ホリゾンタル・リーダーシップ」へ</a></h2>
+  <p>組織のフラット化に伴い、上下関係ではなく横の連携を重視する<strong>「ホリゾンタル・リーダーシップ」</strong>が注目トレンドに。リーダー像も「指導者」から<strong>1on1</strong>を軸とした「伴走者」への転換が求められている。</p>
+  <p class="source-domain">note.com</p>
+</article>
+<article data-category="経営・組織">
+  <h2><span class="cat">経営・組織</span><a href="https://prtimes.jp/main/html/rd/p/000000047.000053804.html" target="_blank" rel="noopener">🔥 「1on1を組織開発につなげる」セミナー開催、データと対話で成長組織をつくる手法を解説</a></h2>
+  <p><strong>2026年11月13日</strong>、個人のキャリア支援を組織開発へつなげるオンラインセミナーが開催された。<strong>1on1</strong>で得られるデータと対話を振り返りに活用し、職場の変化へつなげる実践手法が紹介された。</p>
+  <p class="source-domain">prtimes.jp</p>
+</article>
+<article data-category="AI動向">
+  <h2><span class="cat">AI動向</span><a href="https://www.cnbc.com/2026/11/09/anthropic-claude-fable-5-2-mythos-5-2.html" target="_blank" rel="noopener">🔥 Anthropic、「Claude Fable 5.2」「Mythos 5.2」をIPO前に投入</a></h2>
+  <p>Anthropicは<strong>2026年11月9日</strong>、技術分野向け最上位モデル<strong>Claude Fable 5.2</strong>と承認企業限定の<strong>Mythos 5.2</strong>を発表。前世代<strong>5.1</strong>比で出力速度が最大<strong>30%</strong>向上し、価格も引き下げられた。</p>
+  <p class="source-domain">cnbc.com</p>
+</article>
+<article data-category="AI動向">
+  <h2><span class="cat">AI動向</span><a href="https://xtech.nikkei.com/atcl/nxt/news/24/03459/" target="_blank" rel="noopener">🔥 OpenAI、脆弱性検知に特化した新モデル「GPT-6 Cyber」発表</a></h2>
+  <p>OpenAIは<strong>2026年11月5日</strong>、サイバーセキュリティ研究特化の<strong>「GPT-6 Cyber」</strong>を発表。未知の脆弱性を発見し悪用可能性を検証、修正案まで作成する能力を強化しており、Firefoxの未知の脆弱性検知にも成功した。</p>
+  <p class="source-domain">xtech.nikkei.com</p>
+</article>
+<article data-category="世の中ニュース">
+  <h2><span class="cat">世の中ニュース</span><a href="https://news.web.nhk/newsweb/na/nd-20261112de74822" target="_blank" rel="noopener">🔥 日銀・浅田委員、利上げの経済下振れリスクに留意必要と発言</a></h2>
+  <p>日本銀行の<strong>浅田統一郎審議委員</strong>は<strong>2026年11月12日</strong>長崎市での講演で、追加利上げを否定しないとしつつ、政策金利が<strong>中立金利</strong>圏内に入ったことから今後のペースには慎重な判断が必要と述べた。</p>
+  <p class="source-domain">news.web.nhk</p>
+</article>
+<article data-category="世の中ニュース">
+  <h2><span class="cat">世の中ニュース</span><a href="https://news.web.nhk/newsweb/na/nd-20261116de76382" target="_blank" rel="noopener">🔥 高市首相、ASEAN・APEC首脳会議出席のため出発</a></h2>
+  <p>高市早苗首相は<strong>2026年11月16日</strong>、フィリピン・マニラでのASEAN関連首脳会議と中国・深圳でのAPEC首脳会議に出席するため出発。「法の支配に基づく自由で開かれた<strong>国際秩序</strong>」の維持・強化への取り組みを発信する。</p>
+  <p class="source-domain">news.web.nhk</p>
+</article>
+</main>
+<div id="empty-state" class="empty-state" style="display:none">該当するカテゴリの記事はありません</div>
+<aside class="archive-list"><h3>📅 過去のダイジェスト</h3><ul><li><a href="archive/2026-11-15.html">2026年11月15日</a></li><li><a href="archive/2026-11-10.html">2026年11月10日</a></li><li><a href="archive/2026-11-03.html">2026年11月03日</a></li><li><a href="archive/2026-11-01.html">2026年11月01日</a></li><li><a href="archive/2026-09-14.html">2026年09月14日</a></li><li><a href="archive/2026-09-07.html">2026年09月07日</a></li><li><a href="archive/2026-09-05.html">2026年09月05日</a></li><li><a href="archive/2026-08-31.html">2026年08月31日</a></li><li><a href="archive/2026-08-30.html">2026年08月30日</a></li><li><a href="archive/2026-07-06.html">2026年07月06日</a></li></ul></aside>
+<footer>
+<p>Updated 2026年11月17日 · Generated by Claude Code</p>
+</footer>
+<script>
+document.querySelectorAll('.filter-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var filter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+    var visible = 0;
+    document.querySelectorAll('article').forEach(function(a) {
+      var show = filter === 'all' || a.dataset.category === filter;
+      a.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    document.getElementById('empty-state').style.display = visible === 0 ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>
