@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CopilotとJouleの更新ウォッチ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&family=Noto+Serif+JP:wght@600&family=Spectral:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--sub:light-dark(#5b5e6b,#a3a6b8);--line:light-dark(#dfe1e8,#2a2c40);--acc:light-dark(#1d2bd8,#8f99ff);--panel:light-dark(#f4f5f9,#161829);--band:light-dark(#1d2bd8,#1a1f6e);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+header{background:var(--band);color:var(--bandink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:36px;padding-bottom:28px}
+h1{font:600 clamp(28px,4.4vw,46px)/1.15 Spectral,"Noto Serif JP",serif;margin:0 0 12px;max-width:26em}
+.lede{margin:0;max-width:62ch;opacity:.92}
+.meta{margin-top:14px;font-size:14px;opacity:.85}
+.tl{position:relative;height:74px;margin-top:24px;border-top:2px solid rgba(255,255,255,.55)}
+.tl i{position:absolute;top:-7px;width:12px;height:12px;border-radius:50%;background:#fff;transform:translateX(-50%)}
+.tl i.sap{background:#ffd84a}
+.tl i.ref{opacity:.55}
+.tl b{position:absolute;top:14px;font-weight:400;font-size:13px;transform:translateX(-50%);white-space:nowrap}
+.tl b:first-of-type{transform:none}.tl b:last-of-type{transform:translateX(-100%)}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;margin-top:4px}
+.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:#fff;vertical-align:-1px}
+.key span.s::before{background:#ffd84a}
+section{padding:28px 0}
+h2{font:700 22px/1.3 Inter,"Noto Sans JP",sans-serif;margin:0 0 14px}
+.top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.top div{background:var(--panel);padding:18px;border-radius:10px}
+.top strong{display:block;font-size:17px;margin-bottom:6px}
+.top p{margin:0;color:var(--sub);font-size:15px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;align-items:end}
+label{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
+select,input{width:100%;font:16px Inter,"Noto Sans JP",sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+select:focus,input:focus,button:focus{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 15px Inter,"Noto Sans JP",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.count{margin:16px 0 8px;color:var(--sub);font-size:14px}
+.list{display:grid;gap:14px}
+article{border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 20px}
+article .d{font:500 18px/1.3 Spectral,serif}
+article .p{font-size:13px;color:var(--sub);margin-top:2px}
+article h3{margin:0 0 4px;font-size:18px;line-height:1.4}
+article p{margin:4px 0}
+.why{background:var(--panel);padding:8px 12px;border-radius:6px;font-size:15px}
+.why b{color:var(--acc)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:13px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.tags .ga{border-color:var(--acc);color:var(--acc);font-weight:600}
+.tags .warn{border-style:dashed}
+.src{font-size:14px;margin-top:6px;overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--sub);max-width:80ch}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--sub)}
+@media(max-width:600px){article{grid-template-columns:minmax(0,1fr)}h1{font-size:28px}.tl b{font-size:12px}}
+</style>
+</head>
+<body>
+<nav style="max-width:1240px;margin:0 auto;padding:14px 20px 0;font-size:14px"><a href="./" style="color:inherit">← レポート一覧</a></nav>
+<header>
+<div class="wrap">
+<h1>Copilotは「記憶」と「エージェントのID」が前進。SAPとの連携は公式情報に食い違いあり</h1>
+<p class="lede">Microsoft 365 Copilot、Copilot Studio、Entra・Agent 365・Purview、SAP Joule、SuccessFactorsの公式更新から、Copilot Studioで作る人事の目標設定エージェントと、それを支えるCopilot全体の管理に関わる変更だけを集めました。</p>
+<div class="meta" id="meta"></div>
+<div class="tl" id="tl" aria-hidden="true"></div>
+<div class="key"><span>Microsoft</span><span class="s">SAP</span><span style="opacity:.7">薄い点は参考（期間前）</span></div>
+</div>
+</header>
+
+<main class="wrap">
+<section>
+<h2>今回の要点</h2>
+<div class="top" id="top"></div>
+</section>
+
+<section>
+<h2>更新一覧</h2>
+<div class="filters">
+<div><label for="fp">製品</label><select id="fp"></select></div>
+<div><label for="fs">提供状況</label><select id="fs"></select></div>
+<div><label for="fr">期間</label><select id="fr"></select></div>
+<div><label for="fv">出典の確認</label><select id="fv"></select></div>
+<div><label for="fq">キーワード</label><input id="fq" type="search" placeholder="例: 認証、A2A、目標"></div>
+<div><button id="reset" type="button">絞り込みを解除</button></div>
+</div>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+</section>
+
+<section>
+<h2>確認できなかったこと</h2>
+<p class="note" id="gaps"></p>
+</section>
+</main>
+
+<footer><div class="wrap">各項目は出典ページを読んで確認しています。「第三者情報」の項目は公式ページを読めず、第三者の記事で補ったものです。提供状況は地域やテナントによって異なる場合があります。</div></footer>
+
+<script type="application/json" id="watch-data">
+{
+ "schema": 1,
+ "lastUpdated": "2026-12-31",
+ "rangeStart": "2026-11-30",
+ "rangeEnd": "2026-12-31",
+ "top": [
+  {
+   "title": "Copilot Studioのメモリは段階的に正式提供へ",
+   "text": "12/9の発表で正式提供になりましたが、公式ドキュメントでは「正式提供に向けて展開中、地域によってはプレビュー」です。記憶は利用者ごとに分かれ、最後に使われてから28日で自動削除され、延長できません。Purviewで保持期間を設定できるのはMicrosoft 365 Copilot側のメモリで、Copilot Studioのエージェントのメモリではありません。"
+  },
+  {
+   "title": "Joule連携の状態は要確認",
+   "text": "SAPは11/20に「Copilot StudioからJouleエージェントへの委任はA2Aとエージェントゲートウェイで提供中」と発表しました。ただしSAPの参照アーキテクチャ（10月更新）は「Agent Gatewayは未GA」と書いており、記述が食い違っています。"
+  },
+  {
+   "title": "エージェントのID管理が進む",
+   "text": "Entraでエージェント向けの条件付きアクセスやMCPファイアウォールがプレビューに（12/3）。Agent 365はSAPを含む他社エージェントを台帳にまとめるプレビューを開始しました（12/16）。ユーザー本人の権限で動かすか、エージェント自身のIDで動かすかの設計判断に関わります。"
+  }
+ ],
+ "gaps": "SuccessFactorsとJouleの12月の公式リリース情報（SAPヘルプポータルのWhat's New）は、ページの読み取りが許可されておらず確認できませんでした。SuccessFactorsの12月分は第三者の記事で補い、「第三者情報」と表示しています。SAP Integration Suiteの12月の更新も公式ページを読めませんでした。Copilot Studioの公式「What's new」ページは11月分までの掲載でした。Microsoft 365 Copilotのメモリについては、12/8のブログ（Purviewでの保持管理が正式提供）と、11/3更新の管理者向けドキュメント（Purviewの保持ポリシーはメモリに効かない）の記述が食い違っています。",
+ "items": [
+  {
+   "id": "ms-1209-mcp-apps",
+   "date": "2026-12-09",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "MCPアプリ",
+   "change": "Copilot StudioのエージェントがMCPサーバーの対話型の画面を、Microsoft Copilotの会話の中に表示できます。画面はサンドボックスで動き、ツールの利用は接続と認証の制御に従います。",
+   "why": "目標案の確認や修正を、会話の中の画面で行える可能性があります。SuccessFactors連携をMCPサーバーにする場合の見せ方の選択肢です。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/9）",
+   "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/"
+  },
+  {
+   "id": "ms-1209-memory",
+   "date": "2026-12-09",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "エージェントのメモリ（詳細）",
+   "change": "エージェントが利用者の役割や好み、訂正、進行中の作業などを短いメモとして覚え、次の会話や自動実行で使います。作成者はビルド画面のメモリのスイッチで有効・無効を切り替え、指示文で「何を覚えるか、覚えないか」を案内できます。記憶は利用者ごとに分かれ、本人だけがメモリの画面や会話で確認・削除できます。最後に使われてから28日で自動削除され、延長はできません。管理者が他人の記憶を見るにはサポートへの依頼が必要です。エージェント自身のアカウントを持つ場合は、全員で共有するメモリになります。12/9に正式提供と発表されましたが、公式ドキュメントでは「展開中、地域によってはプレビュー」とされています。",
+   "why": "前回の目標案や上長の指摘を引き継いだ目標レビューに使えます。一方、指示文での制御はプライバシー対策にならないと明記されているので、人事評価に関わる情報を記憶させるかは、メモリを有効にするかどうかで判断する必要があります。",
+   "status": "GA（段階展開中）",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Learn（メモリの概要、メモリの管理とプライバシー）とMicrosoft Copilot Blog（2026/12/9）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/memory-manage-privacy"
+  },
+  {
+   "id": "ms-1209-agent-accounts",
+   "date": "2026-12-09",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "エージェントアカウント",
+   "change": "対象の組織で、対応エージェントに独自のMicrosoft 365のIDを持たせ、TeamsやOutlookでの共同作業に参加させられます。",
+   "why": "エージェントを人とは別のIDで動かす設計の選択肢です。利用者本人の権限でSuccessFactorsを読む方式とは別物なので、使い分けを整理する必要があります。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/9）、Frontierプレビュー",
+   "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/"
+  },
+  {
+   "id": "ms-1209-msagent-cli",
+   "date": "2026-12-09",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "msagent CLI",
+   "change": "ターミナルからエージェントを作成、複数ターンのテストと評価、デプロイまでできます。エージェントのソースをGitで管理し、GitHubでプルリクエストのレビューもできます。",
+   "why": "目標生成や目標レビューのエージェント定義を版管理し、評価を自動で回せます。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/9）",
+   "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/"
+  },
+  {
+   "id": "ms-1209-spending",
+   "date": "2026-12-09",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "支出管理",
+   "change": "Microsoft 365管理センターで、エージェントや環境ごとに支出ポリシー、上限、アラートを設定し、Copilot Creditの消費を監視できます（オプトイン）。",
+   "why": "検証中のエージェントにコスト上限をかけられます。",
+   "status": "状態未記載",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/9）",
+   "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/new-and-improved-mcp-apps-msagent-cli-and-other-powerful-agent-capabilities-in-microsoft-copilot-studio/"
+  },
+  {
+   "id": "ms-2611-maker-credentials",
+   "date": "2026-11",
+   "product": "Copilot Studio",
+   "vendor": "ms",
+   "title": "作成者の資格情報を埋め込んだエージェントの共有制御",
+   "change": "作成者の接続情報を埋め込んだエージェントを、誰と共有できるかを管理者が制御できます。公式の「What's new」の2026年11月分に掲載（ページ更新は12/14）。",
+   "why": "作成者の接続で他の人がSuccessFactorsのデータに触れる事故を防ぐ設定です。ユーザー認証方式の検討と直結します。",
+   "status": "状態未記載",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "Microsoft Learn「What's new in Copilot Studio」",
+   "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-sharing-agents-embedded-maker-credentials"
+  },
+  {
+   "id": "ms-1201-agent-node",
+   "date": "2026-12-01",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "ワークフローの手順としてエージェントを呼び出す",
+   "change": "ワークフローの中にエージェントのノードを置き、手順の一つとして呼び出せます。",
+   "why": "情報収集、目標生成、目標レビューを順番に流す処理をワークフローとして組めます。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/12/1）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  },
+  {
+   "id": "ms-1215-mcp-workflows",
+   "date": "2026-12-15",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "ワークフローでMCP準拠のツールを使用",
+   "change": "ワークフローからMCP準拠のツールを呼び出せます。",
+   "why": "SuccessFactorsのAPIをMCPサーバーとして公開すれば、エージェントだけでなくワークフローからも同じツールを使えます。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/12/15）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  },
+  {
+   "id": "ms-1201-federated-write",
+   "date": "2026-12-01",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "フェデレーション型コネクタの書き込み・更新・削除",
+   "change": "フェデレーション型のCopilotコネクタで、Copilot Chatから他社サービスの内容を作成、更新、削除できるようになりました。",
+   "why": "人事データへの書き込みをCopilot Chatから許すかどうか、管理者として先に方針を決めておく必要があります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/12/1）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  },
+  {
+   "id": "ms-1210-connector-write",
+   "date": "2026-12-10",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "コネクタの書き込み操作（承認つき）とサインイン共有",
+   "change": "コネクタ経由の作成・更新・削除が、利用者の承認つきでCopilot ChatとCoworkで正式提供に。サインインはCopilot Chat、Office、Coworkの間で引き継がれます。",
+   "why": "確定した目標をSuccessFactorsへ登録する操作を、承認を挟んで行うときの参考になる仕組みです。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog コネクタ更新（2026/12/10）",
+   "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/microsoft-copilot-connectors-update-november-2026/ba-p/4580344"
+  },
+  {
+   "id": "ms-1203-entra-lifecycle",
+   "date": "2026-12-03",
+   "product": "Entra・Agent 365・Purview",
+   "vendor": "ms",
+   "title": "エージェントIDのライフサイクル管理",
+   "change": "エージェントIDに担当者の再確認、最低担当者数、非アクティブ時の無効化や削除のルールを設定できます。",
+   "why": "検証用に作ったエージェントを放置しない運用を、Entra側で仕組みにできます。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Entra Blog（2026/12/3）",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459"
+  },
+  {
+   "id": "ms-1203-entra-ca",
+   "date": "2026-12-03",
+   "product": "Entra・Agent 365・Purview",
+   "vendor": "ms",
+   "title": "エージェント向け条件付きアクセスとMCPファイアウォール",
+   "change": "条件付きアクセスが、人と、その人のために動くエージェントを区別できます。エージェントユーザーアカウント、MCPサーバーとの通信を制御するMCPファイアウォールもプレビューです。",
+   "why": "利用者本人のトークンでSuccessFactorsを呼ぶ構成でも、エージェント経由のアクセスだけ制限をかけられる可能性があります。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Entra Blog（2026/12/3）",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-entra-blog/whats-new-in-microsoft-entra-december-2026/4556459"
+  },
+  {
+   "id": "ms-1216-agent365-connected",
+   "date": "2026-12-16",
+   "product": "Entra・Agent 365・Purview",
+   "vendor": "ms",
+   "title": "Agent 365で他社エージェントを台帳に（SAPを含む）",
+   "change": "SAP、Salesforce、ServiceNowなど11の基盤のエージェントを、Microsoft 365のエージェント登録簿にMicrosoftのエージェントと並べて表示できます。Entra Agent IDの対応拡大は12月中に展開。設定と稼働の監視はプレビューです。",
+   "why": "Copilot StudioのエージェントとJouleのエージェントを一つの台帳で管理する道筋が見えてきました。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Agent 365 Blog（2026/12/16）",
+   "url": "https://techcommunity.microsoft.com/t5/agent-365-blog/how-microsoft-agent-365-brings-third-party-agents-into-view/ba-p/4583016"
+  },
+  {
+   "id": "ms-1216-a2a-auth",
+   "date": "2026-12-16",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "Work IQ A2Aで認証待ち・入力待ちのタスクを再開",
+   "change": "A2A 1.0のタスクがサインイン待ち（auth-required）や入力待ちで止まったとき、同じタスクを再開する方法が文書化されました。",
+   "why": "エージェント同士の委任でユーザーのサインインを挟む流れの、Microsoft側の作法として参考になります。",
+   "status": "状態未記載",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Learn（2026/12/16更新）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/a2a/handle-task-interactions"
+  },
+  {
+   "id": "ms-1208-memory-retention",
+   "date": "2026-12-08",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "Microsoft 365 Copilotのメモリの保持ポリシー",
+   "change": "PurviewのデータライフサイクルでCopilotのメモリを一定期間保持する、削除する、またはその両方を設定できるようになったと発表されました。対象はCopilotのメモリで、Copilot Studioのエージェントのメモリには触れていません。11/3更新の管理者向けドキュメントは「Purviewの保持ポリシーはメモリに効かない」としており、記述が食い違っています。",
+   "why": "Copilot Chat側の記憶は組織のルールで管理できる見込みです。Copilot Studioのエージェントの記憶は28日の自動削除のみなので、両者を分けて考える必要があります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/8）",
+   "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/secure-and-govern-microsoft-copilot-and-cowork-ignite-2026/ba-p/4580096"
+  },
+  {
+   "id": "sap-1120-delegation",
+   "date": "2026-11-20",
+   "product": "Joule・SAP連携",
+   "vendor": "sap",
+   "title": "Copilot StudioからJouleエージェントへの委任",
+   "change": "SAPは、Copilot Studioで作ったエージェントがSAP固有の作業をJouleエージェントに委任できると発表。A2Aとエージェントゲートウェイは11月初めに提供開始としています。Teamsからの利用も提供中で、Microsoft 365内にSAPの情報を出す双方向連携は「近日」です。",
+   "why": "目標設定の画面はCopilot Studioのまま、SuccessFactors側の処理だけJouleに任せる構成が取れる可能性があります。下の参照アーキテクチャと状態の記述が食い違うため、実機での確認が必要です。",
+   "status": "GA",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "SAP News（2026/11/20）",
+   "url": "https://news.sap.com/2026/11/how-sap-microsoft-innovate-deliver-ai-value-enterprise/"
+  },
+  {
+   "id": "sap-1026-mcp-gateway",
+   "date": "2026-10-26",
+   "product": "Joule・SAP連携",
+   "vendor": "sap",
+   "title": "Copilot StudioとIntegration SuiteのMCP Gatewayの参照アーキテクチャ",
+   "change": "Copilot StudioをMCPクライアントとし、Integration SuiteのMCP GatewayがSAPのAPIを管理されたツールとして公開する構成。Entra IDとSAP Cloud Identity ServicesをOIDCで連携し、認可コードフローで利用者のトークンを取得、各呼び出しを本人のSAP権限で実行します。Agent Gatewayは未GAと注記。",
+   "why": "SuccessFactors連携のユーザー認証方式（本人の権限を伝える方式）の検討に、そのまま使える公式の型です。",
+   "status": "発表・予定",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "SAP Architecture Center（2026/10/26更新）",
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/d2e34e"
+  },
+  {
+   "id": "sap-1023-joule-agents-ref",
+   "date": "2026-10-23",
+   "product": "Joule・SAP連携",
+   "vendor": "sap",
+   "title": "Microsoft CopilotからJouleエージェントを使う参照アーキテクチャ",
+   "change": "Copilot Studioの標準のエージェント追加ではなく、Power Platformのカスタムコネクタでトークン交換してSAP Agent Gatewayを呼ぶ構成。利用者のIDが保たれ、本人単位で権限と監査が効きます。",
+   "why": "Jouleへの委任を試す場合、Copilot Studio側はカスタムコネクタが前提になる点が設計に影響します。",
+   "status": "発表・予定",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "SAP Architecture Center（2026/10/23更新）",
+   "url": "https://architecture.learning.sap.com/docs/ref-arch/a2c0f1"
+  },
+  {
+   "id": "sap-1026-pm-agents",
+   "date": "2026-10-26",
+   "product": "SuccessFactors",
+   "vendor": "sap",
+   "title": "目標作成エージェント、目標進捗エージェント",
+   "change": "Performance and Goals Assistantの中で、戦略と役割に沿ったSMARTな目標を作る目標作成エージェント、進捗を追ってリスクを知らせる目標進捗エージェント、評価のばらつきを指摘するCalibration Equity Agentが段階的に正式提供。",
+   "why": "自前の目標生成エージェントと機能が重なります。標準機能でどこまで足りるかの比較対象です。",
+   "status": "GA",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "SAP News AI Release Highlights Q3 2026（2026/10）",
+   "url": "https://news.sap.com/2026/10/ai-release-highlights-q3-2026/"
+  },
+  {
+   "id": "sap-1127-career-agents",
+   "date": "2026-11-27",
+   "product": "SuccessFactors",
+   "vendor": "sap",
+   "title": "能力開発目標の作成エージェントなど",
+   "change": "Career and Talent Development分野で、能力開発目標の作成、キャリア開発、後継者計画のエージェントが段階的に正式提供と報じられています。公式のWhat's Newは読めませんでした。",
+   "why": "業績目標とあわせて能力開発目標も標準機能で作れるなら、導入範囲の切り方に影響します。",
+   "status": "GA",
+   "period": "参考（期間前）",
+   "verified": "第三者情報",
+   "source": "第三者の解説記事（SAPのWhat's Newを引用）",
+   "url": "https://lab0.ai/sap-successfactors-joule-agents"
+  },
+  {
+   "id": "sap-1218-talent-scouting",
+   "date": "2026-12-18",
+   "product": "SuccessFactors",
+   "vendor": "sap",
+   "title": "Talent Scouting Agent",
+   "change": "Career and Talent Development Assistantの中で、自然な言葉で社内人材や後継者候補を探すエージェントが段階的に正式提供と報じられています。会話で人材を探す機能自体はSAPの2H 2026リリースで発表済みです。",
+   "why": "目標設定の情報収集で、役割に必要なスキルや人材の情報を引く使い方の参考になります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "第三者情報",
+   "source": "第三者の解説記事（2026/12）",
+   "url": "https://www.nageshpolu.com/2026/12/sap-successfactors-joule-agents.html"
+  },
+  {
+   "id": "sap-1217-managed-joule",
+   "date": "2026-12-17",
+   "product": "Joule・SAP連携",
+   "vendor": "sap",
+   "title": "SAP-managed Jouleへの移行支援",
+   "change": "SAPのサクセスプランに、SAP-managed Jouleへの移行支援やAIエージェントの有効化支援など5つのAIサービスが追加されました。",
+   "why": "Jouleの提供形態がSAP-managedに寄っていく兆しです。M365 Copilot×Jouleを評価する際の前提として押さえておく程度で十分です。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "SAP News（2026/12/17）",
+   "url": "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/"
+  },
+  {
+   "id": "ms-1130-work-iq-memory",
+   "date": "2026-11-30",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "Work IQのメモリとワークスペースの提案",
+   "change": "Work IQのメモリがワークスペースの詳細、好み、繰り返しの指示を覚えます。11月にFrontier、12月に全世界へ展開予定とされています。",
+   "why": "Copilot側にも記憶の仕組みが広がるので、人事情報がどこに残るかを製品ごとに把握する必要があります。",
+   "status": "発表・予定",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog 11月のまとめ（2026/11/30）",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395"
+  },
+  {
+   "id": "ms-1130-hr-plugin",
+   "date": "2026-11-30",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "HRドキュメント・ポリシー用のプラグイン",
+   "change": "CoworkとWord向けに、人事の文書やポリシーを扱うプラグインが11月に提供されました。",
+   "why": "人事規程や目標設定ガイドを参照させる部分は、自作せず標準プラグインで足りるか比べる価値があります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog 11月のまとめ（2026/11/30）",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395"
+  },
+  {
+   "id": "ms-1215-plugin-registry",
+   "date": "2026-12-15",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "プラグインの共通登録簿",
+   "change": "スキルとコネクタなどのツールをまとめたプラグインを、IT部門が一か所で承認すれば、Word、Excel、Teams、SharePoint、Copilot、Coworkで使えるようになりました。PowerPointは12月中に展開予定です。",
+   "why": "人事向けのツールをCopilot全体に出すとき、承認の窓口が一つになります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/15）",
+   "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/your-plugins-available-across-all-apps/4582076"
+  },
+  {
+   "id": "ms-1215-profile-quality",
+   "date": "2026-12-15",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "Microsoft 365のプロフィールデータの品質レポート",
+   "change": "組織データ管理者、人事の管理者、AI管理者が、Microsoft 365にある人物属性の充足度と品質を確認できるレポートが追加されました。",
+   "why": "所属や役割などの属性が欠けていると、目標案の質も下がります。SuccessFactorsとの属性の差を見つける手がかりになります。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/12/15）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  },
+  {
+   "id": "ms-1215-agent-access-heatmap",
+   "date": "2026-12-15",
+   "product": "Entra・Agent 365・Purview",
+   "vendor": "ms",
+   "title": "エージェントのアクセス状況ヒートマップ",
+   "change": "SharePointとOneDriveのサイトごとに、エージェントのアクセス状況をヒートマップで表示し、管理者が偏りや不審なアクセスを見つけられます。",
+   "why": "目標設定ガイドなどをSharePointに置いて参照させる場合、エージェントの読み取り状況を監視できます。",
+   "status": "GA",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/12/15）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  },
+  {
+   "id": "ms-1217-work-iq-docs",
+   "date": "2026-12-17",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "Work IQの文書理解（カスタムエージェント向け）",
+   "change": "Work IQがファイルを元の形式のまま読み、表、画像、スキャンしたページも含めて構造を理解します。カスタムエージェント向けにプレビューで、Copilot StudioとWork IQ MCP Serverにも順次提供予定です。既存の権限が守られます。",
+   "why": "評価制度の資料や目標の記入例など、表の多い人事資料を根拠にした回答の精度が上がる可能性があります。",
+   "status": "プレビュー",
+   "period": "期間内",
+   "verified": "公式で確認",
+   "source": "Microsoft Copilot Blog（2026/12/17）",
+   "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/now-available-work-iq-context-enhancements-for-agents/ba-p/4583052"
+  },
+  {
+   "id": "ms-1117-org-attributes",
+   "date": "2026-11-17",
+   "product": "Microsoft 365 Copilot",
+   "vendor": "ms",
+   "title": "独自の組織属性をMicrosoft 365に共有",
+   "change": "組織データサービスで、選んだ独自の組織属性をMicrosoft 365の人物情報に共有できるようになりました。初期状態は無効で、管理者が有効にします。",
+   "why": "等級や職種などの人事属性をCopilot側でも使えるようにする選択肢です。何を共有するかは人事データの扱いとして慎重に決める必要があります。",
+   "status": "GA",
+   "period": "参考（期間前）",
+   "verified": "公式で確認",
+   "source": "Microsoft 365 Copilotリリースノート（2026/11/17）",
+   "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes"
+  }
+ ]
+}
+</script>
+
+<script>
+{
+const D = JSON.parse(document.getElementById('watch-data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => { const p = d.split('-'); return p.length === 3 ? `${+p[1]}月${+p[2]}日` : `${+p[1]}月`; };
+const items = D.items.slice().sort((a, b) => (b.date + '-99').localeCompare(a.date + '-99'));
+
+$('meta').textContent = `対象期間：${D.rangeStart.replace(/-/g,'/')}〜${D.rangeEnd.replace(/-/g,'/')}（直前の重要な発表は参考として掲載）　最終更新：${D.lastUpdated.replace(/-/g,'/')}　${items.length}件`;
+
+/* timeline */
+const t0 = Date.parse('2026-10-20'), t1 = Date.parse(D.rangeEnd);
+const pos = d => { const v = Date.parse(d.length === 7 ? d + '-15' : d); return Math.max(1, Math.min(99, (v - t0) / (t1 - t0) * 100)); };
+$('tl').innerHTML = items.map(i => `<i class="${i.vendor === 'sap' ? 'sap' : ''} ${i.period.startsWith('参考') ? 'ref' : ''}" style="left:${pos(i.date)}%"></i>`).join('')
+  + `<b style="left:0">10月下旬</b><b style="left:${pos(D.rangeStart)}%">${fmt(D.rangeStart)}</b><b style="left:100%">${fmt(D.rangeEnd)}</b>`;
+
+$('top').innerHTML = D.top.map(t => `<div><strong>${esc(t.title)}</strong><p>${esc(t.text)}</p></div>`).join('');
+$('gaps').textContent = D.gaps;
+
+const fields = [['fp','product','すべての製品'],['fs','status','すべての状況'],['fr','period','すべての期間'],['fv','verified','すべて']];
+for (const [id, key, all] of fields) {
+  const vals = [...new Set(items.map(i => i[key]))];
+  $(id).innerHTML = `<option value="">${all}</option>` + vals.map(v => `<option>${esc(v)}</option>`).join('');
+}
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem('watch-filters') || '{}'); } catch (e) {}
+for (const [id] of fields) if (saved[id] && [...$(id).options].some(o => o.value === saved[id])) $(id).value = saved[id];
+if (saved.fq) $('fq').value = saved.fq;
+
+const draw = () => {
+  const f = Object.fromEntries(fields.map(([id, key]) => [key, $(id).value]));
+  const q = $('fq').value.trim().toLowerCase();
+  const shown = items.filter(i => fields.every(([, key]) => !f[key] || i[key] === f[key]) && (!q || [i.title, i.change, i.why, i.product].join(' ').toLowerCase().includes(q)));
+  $('count').textContent = `${shown.length}件を表示中`;
+  $('list').innerHTML = shown.map(i => `<article>
+    <div><div class="d">${esc(fmt(i.date))}</div><div class="p">${esc(i.product)}</div></div>
+    <div>
+      <h3>${esc(i.title)}</h3>
+      <p>${esc(i.change)}</p>
+      <p class="why"><b>影響：</b>${esc(i.why)}</p>
+      <div class="tags"><span class="${i.status === 'GA' ? 'ga' : ''}">${esc(i.status)}</span><span>${esc(i.period)}</span><span class="${i.verified === '公式で確認' ? '' : 'warn'}">${esc(i.verified)}</span></div>
+      <div class="src">出典：<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)}</a></div>
+    </div></article>`).join('') || '<p class="note">条件に合う更新はありません。</p>';
+  try { localStorage.setItem('watch-filters', JSON.stringify({...Object.fromEntries(fields.map(([id]) => [id, $(id).value])), fq: $('fq').value})); } catch (e) {}
+};
+for (const [id] of fields) $(id).addEventListener('change', draw);
+$('fq').addEventListener('input', draw);
+$('reset').addEventListener('click', () => { for (const [id] of fields) $(id).value = ''; $('fq').value = ''; draw(); });
+draw();
+}
+</script>
+</body>
+</html>

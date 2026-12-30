@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人事AIエージェント事例20選</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ececea);--sub:light-dark(#555552,#a9a9a4);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c4c4bf,#3c3c39);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hanken Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:inherit;text-underline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 28px}
+.kick{font-size:14px;color:var(--sub);margin:0 0 8px}
+h1{font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 16px;max-width:22em}
+.lead{font-size:17px;max-width:44em;margin:0}
+.band{background:var(--plane);padding:32px 0 36px;margin-top:8px}
+h2{font-weight:500;font-size:clamp(24px,3.2vw,32px);line-height:1.2;margin:0 0 6px}
+.hint{color:var(--sub);font-size:14px;margin:0 0 20px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.st{background:var(--bg);padding:16px 14px 18px;border-top:3px solid var(--ink)}
+.st.key{border-top-color:var(--y);box-shadow:inset 0 3px 0 var(--y)}
+.st b{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-bottom:6px}
+.st p{margin:0 0 10px;font-size:14px;line-height:1.55}
+.st small{display:block;font-size:13px;color:var(--sub)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}}
+section{padding:40px 0}
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 36px}
+.tk article{padding:16px 0 18px;border-top:1px solid var(--line)}
+.tk h3{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 6px}
+.tk p{margin:0 0 6px;font-size:15.5px}
+.tk .src{font-size:13.5px;color:var(--sub)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ctl span{font-size:14px;color:var(--sub);margin-right:4px}
+button{font:inherit;font-size:14px;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.55}
+@media(min-width:601px){table{min-width:1180px}}
+th,td{text-align:start;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+thead th{font-weight:500;font-size:13px;color:var(--sub);border-bottom:2px solid var(--ink);white-space:nowrap;position:sticky;top:0;background:var(--bg)}
+thead th button{border:0;min-height:36px;padding:0;background:none;color:inherit;font-size:13px}
+thead th button::after{content:" ↕";opacity:.45}
+thead th button[data-dir=asc]::after{content:" ↑";opacity:1}
+thead th button[data-dir=desc]::after{content:" ↓";opacity:1}
+td.rk{font-size:22px;font-weight:500;width:48px}
+tr.top td.rk span{background:var(--y);color:#111;padding:0 6px}
+td.co b{display:block;font-size:15px}
+td.co small{color:var(--sub);font-size:13px}
+.dots{white-space:nowrap;letter-spacing:2px}
+.fig{min-width:220px}.what{min-width:240px}.why{min-width:220px}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+footer{padding:28px 0 48px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}td.rk{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(/[↕↑↓]/g,'').trim()||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav style="max-width:1240px;margin:0 auto;padding:14px 20px 0;font-size:14px"><a href="./" style="color:inherit">← レポート一覧</a></nav>
+<header class="w">
+<p class="kick">公開事例の比較 ・ 2026年12月31日時点</p>
+<h1>目標設定に効いている事例は「問いかけて作らせ、基準で判定し、人が決める」形にそろっている</h1>
+<p class="lead">国内5件・海外15件の公開事例を集め、目標の生成・レビュー・情報収集を担うエージェントを設計するときの参考度で順位をつけました。数字はすべて出典ページで確かめ、確かめられなかった事例は外しています。</p>
+</header>
+
+<div class="band">
+<div class="w">
+<h2>事例から見える目標設定支援の流れ</h2>
+<p class="hint">各ステップの下は、その形を公開している事例です。</p>
+<div class="flow">
+<div class="st"><b>1. 本人の情報を集める</b><p>等級、期待役割、前期の評価、上位の目標や戦略文書をそろえる。</p><small>パーソル、矢作建設工業、ディズニー、コカ・コーラ アンディーナ</small></div>
+<div class="st key"><b>2. 問いかけて下書きさせる</b><p>AIが目標を書き切らず、質問で本人に考えさせて具体化する。</p><small>パーソル、Zapier、NEC</small></div>
+<div class="st"><b>3. 基準で判定し理由を返す</b><p>等級の妥当性、上位目標との整合、具体性を判定し、直し方を示す。</p><small>矢作建設工業、MedeAnalytics、Workday</small></div>
+<div class="st"><b>4. 上司が確認して決める</b><p>AIは初稿まで。最終の判断と責任は人に残す。</p><small>矢作建設工業、DBS銀行、JPモルガン・チェース</small></div>
+<div class="st"><b>5. 質と時間を測る</b><p>導入前の基準値をとり、利用者と非利用者を比べる。</p><small>Workday、SAPの調査、Zapier</small></div>
+</div>
+</div>
+</div>
+
+<section class="w" id="takeaways">
+<h2>設計に生かせる5つの点</h2>
+<p class="hint">事例の共通点から、目標の生成・レビュー・情報収集を分けて作る場合に使えるものを選びました。</p>
+<div class="tk">
+<article><h3>1. 生成エージェントは「書く」より「問う」ように作る</h3><p>パーソルは等級・ミッション・前期のフィードバックを入力させ、AIの質問に答える形で目標を作らせています。上司との面談が2～3回から1回で済むようになったという声が出ています。情報収集エージェントがこれらの項目を集めて渡す分担が合います。</p><p class="src">根拠: パーソル、ディズニー、矢作建設工業</p></article>
+<article><h3>2. レビューの判定基準を先に決め、理由つきで返す</h3><p>矢作建設工業は「等級として妥当か」「改善の具体例」「期待役割に沿うか」の3点を返します。MedeAnalyticsは会社目標への関わり方を3つに分けて理由を付けます。判定項目を設計書に明記すると、レビュー結果のばらつきを抑えられます。</p><p class="src">根拠: 矢作建設工業、MedeAnalytics、Workday</p></article>
+<article><h3>3. 会社目標との整合はAIの弱点になりやすい</h3><p>SAPの6社調査では、AIで作った目標は有用さでは手書きと同等でしたが、会社目標との整合は低めでした。上位組織の目標や戦略文書を必ず入力にし、レビューで整合を確かめる段を置くのが安全です。</p><p class="src">根拠: SAPの調査、MedeAnalytics、ディズニー</p></article>
+<article><h3>4. 効果は時間だけでなく質と納得感で測り、基準値を先にとる</h3><p>Workdayは上司の記述をルーブリックで採点し、導入前の「良い」率36%を基準に利用者と非利用者を比べています。試行導入では、目標作成の時間、すり合わせ面談の回数、判定基準の合格率、上位目標との整合率、利用者の満足度を候補にできます。</p><p class="src">根拠: Workday、SAPの調査、パーソル、Zapier</p></article>
+<article><h3>5. 本人の属性で答え、人へつなぎ、ナレッジとルールを先に整える</h3><p>コカ・コーラ アンディーナはEntra IDのサインイン情報で答えを変え、セメックスはCopilot StudioからSuccessFactorsへAPIでつないでいます。IAGは約730の人事記事をAI向けに書き直し、LINEヤフーは業務と情報の影響度で利用範囲を決めています。「AIは出発点、責任は本人」というJPモルガンのルールも利用ガイドの参考になります。</p><p class="src">根拠: コカ・コーラ アンディーナ、セメックス、IAG、LINEヤフー、JPモルガン・チェース</p></article>
+</div>
+</section>
+
+<section class="w" id="cases">
+<h2>事例20件の比較表</h2>
+<p class="hint">見出しを押すと並べ替えられます。参考度は5段階で、目標設定への近さと、構成・測り方の参考になるかで決めました。</p>
+<div class="ctl" role="group" aria-label="領域で絞り込む"><span>領域</span>
+<button data-f="area" data-v="" aria-pressed="true">すべて</button>
+<button data-f="area" data-v="目標設定" aria-pressed="false">目標設定</button>
+<button data-f="area" data-v="目標レビュー" aria-pressed="false">目標レビュー</button>
+<button data-f="area" data-v="評価・フィードバック" aria-pressed="false">評価・フィードバック</button>
+<button data-f="area" data-v="人事問い合わせ" aria-pressed="false">人事問い合わせ</button>
+</div>
+<div class="ctl" role="group" aria-label="国内か海外かで絞り込む"><span>地域</span>
+<button data-f="reg" data-v="" aria-pressed="true">すべて</button>
+<button data-f="reg" data-v="国内" aria-pressed="false">国内</button>
+<button data-f="reg" data-v="海外" aria-pressed="false">海外</button>
+</div>
+<div class="scroll">
+<table class="stack" id="t">
+<thead><tr>
+<th><button data-k="rank" data-dir="asc">順位</button></th>
+<th><button data-k="co">事例</button></th>
+<th><button data-k="area">領域</button></th>
+<th><button data-k="score">参考度</button></th>
+<th>何をしているか</th>
+<th>基盤</th>
+<th>公表された数字</th>
+<th>参考になる理由</th>
+<th>出典</th>
+</tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="note" id="cnt"></p>
+<p class="note">数字は出典ページの記載どおりです。「見込み」と書いたものは実績ではありません。英語の出典は原文の数字を訳しています。</p>
+</section>
+
+<footer class="w">出典はすべて公開ページです。2026年12月30日〜31日に確認しました。報道経由の数字は、当事者の発言として報じられた内容です。</footer>
+
+<script>
+{
+const D=[
+{rank:1,co:"パーソルホールディングス",c:"日本",reg:"国内",area:"目標設定",score:5,what:"社員がミッション・等級・前期のフィードバックを入力し、AIの質問に答えて具体的で定量的な目標を作る7種類のプロンプトを2025年10月に導入。2026年4月からは等級や課題に合わせて問いかけ、内省を促すAIエージェント型「目標支援コーチ」に発展。",pf:"社内版GPT「CHASSU」、Difyを組み込んだ「CHASSU CRE8」",fig:"対象463名のうちダウンロード225件（約5割）。利用後アンケートで8割が「役に立った」。社員から「1回の面談で目標設定が終了するようになった」（従来は上司と2～3回）。従来の目標設定は部下1人あたり1.5～3時間。",why:"入力項目と「書かずに問う」設計が、生成エージェントにそのまま使える国内大手の例。",src:[["ITmedia 2026年1月","https://www.itmedia.co.jp/business/spv/2601/09/news011.html"],["PR TIMES 2026年4月","https://prtimes.com/main/html/rd/p/000001100.000016451.html"]]},
+{rank:2,co:"矢作建設工業",c:"日本",reg:"国内",area:"目標レビュー",score:5,what:"社員が「現在の等級」「目標の素案」「期待役割」を入力すると、生成AI「目標Chat」が等級として妥当か、改善の具体例、期待役割に沿うかを返す。本人が直したあと、評価者が確認・調整する。",pf:"非公表（コンサルティング会社が支援）",fig:"「年間で約1,800時間相当の工数削減効果が見込まれます」（見込み）。",why:"等級基準で素案を判定し、最後は評価者という流れがレビューエージェントの雛形になる。",src:[["PR TIMES 2025年11月","https://prtimes.com/main/html/rd/p/000000006.000166057.html"]]},
+{rank:3,co:"MedeAnalytics",c:"米国",reg:"海外",area:"目標レビュー",score:5,what:"人事システムから出した全社員の目標を経営陣のMBOと照合し、SMARTかどうかと、会社目標に「直接責任を持つ」「支援で貢献」「整合なし」の3区分で判定。理由を付けてExcelで出力し、技術的に判断が難しいものは担当役員へ回す。",pf:"ChatGPT Enterprise、ADP",fig:"全社約1,000件の目標（1件あたり約20項目）を10分以内で確認。",why:"個人目標を上位目標と突き合わせる判定基準と出力の形が具体的。",src:[["SHRM 2026年8月","https://www.shrm.org/mena/topics-tools/news/how-one-hr-team-put-ai-to-work-to-improve-performance"]]},
+{rank:4,co:"Zapier",c:"米国",reg:"海外",area:"目標設定",score:5,what:"自社の目標フレームワークに沿って目標を書くのをAIコーチのチャットが支援。会話は個人情報を除いて保存し、裏側の別エージェントが全会話を分析して、離脱した箇所や曖昧・不整合な目標を見つけ、研修チームに返す。",pf:"Zapierの自社ツール（チャット、テーブル、エージェント）",fig:"初回の参加率91%、チャットの利用800回超。試行から全社展開まで2週間未満。最初のフレームワークでは成果が出ず、単純な型に変えて改善。",why:"支援役とは別に、会話を分析して改善点を返す役を置いている。",src:[["People Managing People","https://peoplemanagingpeople.com/hr-strategy/examples-of-ai-in-hr/"]]},
+{rank:5,co:"SAP（顧客6社の実測調査）",c:"非公表",reg:"海外",area:"目標設定",score:4,what:"SuccessFactorsのJouleで業績目標・育成目標を作る機能などを、ハイテク、製造、通信、エネルギー、金融の6社693人で検証。",pf:"SAP SuccessFactors、Joule",fig:"目標設定の楽しさはAIあり3.88/5、なし2.50/5。AIの目標は有用さ・意欲では手書きと同等だが、会社目標との整合は低め（数値なし）。",why:"AIで作った目標は会社目標との整合が弱くなるという比較結果があり、評価指標と注意点を決める材料になる。",src:[["SAP 2026年10月","https://www.sap.com/sea/blogs/studying-real-world-ai-impact"]]},
+{rank:6,co:"ディズニー",c:"米国",reg:"海外",area:"目標設定",score:4,what:"年次評価の前に、承認済みのAIで目標や改善計画の下書きを作るよう社員に促す社内メモ。例のプロンプトは「チームのFY26目標に沿う測定可能な目標を3つ」「前年度評価の育成課題に対応する目標を1つ」「行動指針に沿う目標を1つ」。",pf:"Microsoft Copilotなどの承認済みツール",fig:"数字の公表なし。「上司と優先事項をそろえる責任は本人にある」と明記。",why:"Copilot前提で、上位目標・前期評価・価値観を入力にする型がプロンプトの初期案になる。",src:[["Business Insider Japan 2026年9月","https://www.businessinsider.jp/article/2609-disney-ai-push-annual-performance-review-josh-damaro/"]]},
+{rank:7,co:"Workday（自社の人事部門）",c:"米国",reg:"海外",area:"評価・フィードバック",score:4,what:"「Check-In Agent」がメールやSlackなど承認済みのデータをもとに振り返りを下書きし、上司には具体的なフィードバックに直すよう促す。「Calibration Agent」は評価会議の準備と方針の案内を支援。",pf:"Workday（Sana）",fig:"上司の記述約12,200件をSBIのルーブリックで採点し「良い」は36%（基準値）。高品質なフィードバックはQ1で50%、Q2で44%増。利用者の「良い」率は16ポイント上昇（非利用者は7ポイント）。Calibration Agentは人事担当の83%が「非常に役立つ」。",why:"ルーブリック採点と利用者・非利用者の比較は、効果測定にそのまま借りられる。",src:[["Workday 2026年10月","https://blog.workday.com/en-us/how-workdays-hr-team-is-reimagining-workflows-with-sana.html"]]},
+{rank:8,co:"セメックス",c:"メキシコ",reg:"海外",area:"人事問い合わせ",score:4,what:"社員向けエージェント「Consult HR」。SharePointの規程から答え、申請は入力カードで受けてServiceNowのチケットにする。SAP SuccessFactorsとAPI・カスタムコネクタで接続を進め、休暇申請や在籍証明を順次追加。",pf:"Copilot Studio、Teams、Microsoft 365 Copilot、Power Platform、ServiceNow、SuccessFactors",fig:"25人の試行のあと、中部メキシコの社員800人に提供（2026年1月26日に本番）。効果の数値は未公表。",why:"Copilot StudioからSuccessFactorsへつなぐ公開事例で、機能を段階的に増やす進め方も参考になる。",src:[["Microsoft 顧客事例","https://www.microsoft.com/en/customers/story/26985-cemex-microsoft-copilot-studio"]]},
+{rank:9,co:"コカ・コーラ アンディーナ",c:"アルゼンチン",reg:"海外",area:"人事問い合わせ",score:4,what:"人事エージェント「Andi」。Entra IDでサインインすると勤務地や職位を読み取り、その人に合う情報（残りの休暇日数など）を返す。回答後に人事担当へ質問を送ると、Power Automateでチケットが作られ担当者に通知される。",pf:"Copilot Studio、Entra ID、SharePoint、Power Automate、WhatsApp",fig:"300人超が利用。人事の専門家が数百回のプロンプト修正に関わった。",why:"本人の属性で答えを変える設計と人への引き継ぎが、情報収集エージェントに近い。",src:[["Microsoft 顧客事例 2026年3月","https://www.microsoft.com/en/customers/story/26256-coca-cola-andina-microsoft-copilot-studio"]]},
+{rank:10,co:"NEC",c:"日本",reg:"国内",area:"目標設定",score:3,what:"業績目標を設定するときの壁打ち相手やコーチとしてAIを活用（CHROの講演）。AIによる社内公募のマッチングや、社員11万人の声の分析も行う。",pf:"非公表",fig:"目標設定での効果の数字は公表なし。",why:"国内大手が目標設定の壁打ちをAIの役割にしている例。数字がないため中位。",src:[["SAP News Japan 2025年2月","https://news.sap.com/japan/2025/02/ai-hcm-4/"]]},
+{rank:11,co:"Microsoft（自社の人事部門）",c:"米国",reg:"海外",area:"人事問い合わせ",score:3,what:"Copilot Studioで作った社員向け「AskHR」で問い合わせを自己解決へ。人事担当はCopilotでケースの要約や記事検索。後継の社員向けセルフサービスエージェントは休暇・評価・報酬などに本人に合わせて答え、Workday・SAP・ServiceNowとつなぐ。",pf:"Copilot Studio、Microsoft 365 Copilot",fig:"人事の問い合わせの27%を自己解決へ、初回回答が26%速く、解決時間が7%短縮。セルフサービスエージェントでは月間の人事チケットを2026年半ばまでに44%減らす目標（目標値）。",why:"Copilot Studio上の人事エージェントで、自己解決率などの指標が公開されている。",src:[["Microsoft（PDF）","https://news.microsoft.com/wp-content/uploads/prod/sites/658/2024/05/How-Microsoft-is-reinventing-HR-with-Microsoft-Copilot.pdf"],["Microsoft Inside Track 2025年11月","https://www.microsoft.com/insidetrack/blog/accelerating-employee-services-at-microsoft-with-the-employee-self-service-agent"]]},
+{rank:12,co:"Kantar",c:"英国",reg:"海外",area:"人事問い合わせ",score:3,what:"人事の非エンジニアが約10個のエージェントを作り、文書探し・翻訳・重複規程の検出などに作業を分けて担当させ、規程を整理。そのうえで60か国の質問に答える人事エージェントを計画。",pf:"Copilot Studio、Teams",fig:"6週間で4,000の文書を400の規程に整理。",why:"大きな作業を小さな役割に分ける進め方と、回答の前に規程を整える順番が参考になる。",src:[["Microsoft 顧客事例 2025年11月","https://www.microsoft.com/en/customers/story/25674-kantar-microsoft-copilot-studio"]]},
+{rank:13,co:"DBS銀行",c:"シンガポール",reg:"海外",area:"評価・フィードバック",score:3,what:"幹部の評価で、360度調査や評価結果を集めてAIが初稿を作り、最終判断は委員会が行う。社員向けチャット「OneBot」は人事・IT・総務の質問に24時間答える。",pf:"非公表",fig:"評価の初稿づくりが約8時間から約5分に（人事責任者の発言として報道）。インドのOneBotは月5,500～6,000件。",why:"複数の情報を集めて初稿を作り、人が決める分担がはっきりしている。",src:[["The Straits Times報道の転載 2026年8月","https://aiunderstanding.org/news/the-straits-times-reports-dbs-says-more-than-70-of-staff-use-ai-as-hiring-and-trai"],["DBS India","https://www.dbs.com/india/newsroom_media/how-ai-is-shaping-the-employee-experience-at-dbs.page"]]},
+{rank:14,co:"シティグループ",c:"米国",reg:"海外",area:"評価・フィードバック",score:3,what:"社員が自己評価の下書きに社内AIを使えるようにし、その後、上司が部下の評価を下書きする「Citi Performance Assist」を開始。",pf:"社内AIツール",fig:"数字の公表なし。",why:"本人用と上司用で支援を分けている。",src:[["HR Dive","https://www.hrdive.com/news/AI-for-performance-reviews/806785/"]]},
+{rank:15,co:"JPモルガン・チェース",c:"米国",reg:"海外",area:"評価・フィードバック",score:3,what:"社内LLM「LLM Suite」で、社員がプロンプトから年次評価の下書きを作れる。ガイドではAIを「出発点」とし、提出内容の責任は本人にあるとする。",pf:"LLM Suite（社内）",fig:"LLM Suiteは展開から8か月で20万人が利用。評価機能そのものの効果数字はなし。",why:"「AIは出発点、責任は本人」という利用ルールが、利用ガイドの参考になる。",src:[["Finextra","https://www.finextra.com/newsarticle/46821/jpmorgan-lets-staff-use-ai-to-help-write-performance-reviews"]]},
+{rank:16,co:"カコムス",c:"日本",reg:"国内",area:"人事問い合わせ",score:2,what:"社内規程を参照して答えるAIチャット「KMSG－AI」を運用。タレントマネジメントシステムのスキルデータで配置検討を支援する取り組みも進行中。",pf:"Microsoft 365 Copilot、Copilot Studio、SharePoint、Fabric、Power BI",fig:"人事・総務への問い合わせが導入前より約6割減、対応工数は約4割に。利用は月100回超。",why:"国内企業がCopilot Studioで人事問い合わせを減らした、数字のある例。",src:[["TechTargetジャパン 2026年6月","https://techtarget.itmedia.co.jp/tt/article/2609/23/2000001555/"]]},
+{rank:17,co:"IBM（自社の人事部門）",c:"米国",reg:"海外",area:"人事問い合わせ",score:2,what:"社内の人事エージェント「AskHR」。依頼を分類して給与・福利厚生・キャリアなどの領域に振り分け、約80の手続きを自動化。上司は異動・組織変更・報酬変更もここから行う。",pf:"watsonx Orchestrate（Workday、SAP、Concurと連携）",fig:"よくある質問の94%をAIで完結。人事運営コストは4年で40%減。上司の利用率99%。2024年のやり取りは1,150万件超。",why:"規模と成果が最も大きい人事エージェント。目標設定ではないが、領域ごとに振り分ける構成が参考になる。",src:[["IBM 事例","https://www.ibm.com/case-studies/ibm-askhr"]]},
+{rank:18,co:"IAG",c:"オーストラリア",reg:"海外",area:"人事問い合わせ",score:2,what:"人事のセルフサービスをAIの仮想エージェントに切り替え、約730の人事記事をAIが使いやすい形に書き直している。",pf:"ServiceNow Now Assist",fig:"自己解決率は従来のチャットボット30%から、導入1か月目の平均67%へ（日によって70%超）。目標は約80%。",why:"回答の質を上げるためにナレッジ記事を整える作業が効いた例。",src:[["iTnews","https://www.itnews.com.au/news/iag-builds-ai-into-its-hr-service-delivery-628474"]]},
+{rank:19,co:"ServiceNow（自社の人事部門）",c:"米国",reg:"海外",area:"人事問い合わせ",score:2,what:"AIエージェントとNow Assistで定型の質問に答え、ケースを振り分け、ナレッジ記事を要約する。",pf:"ServiceNow",fig:"人事の問い合わせ解決が20倍速く、年41万時間を削減、年1,770万ドルのコスト回避。",why:"数字は大きいが自社製品の自社利用で、目標設定との関わりは薄い。",src:[["ServiceNow 事例","https://www.servicenow.com/customers/now-on-now-ai-experience.html"]]},
+{rank:20,co:"LINEヤフー",c:"日本",reg:"国内",area:"人事問い合わせ",score:2,what:"人事総務部門が申請・問い合わせ対応、面接官トレーニング、キャリア支援などのAIツールを順次導入。出力は参考情報とし、最終判断は人。AIガバナンス部門と組み、業務・情報・影響に応じてリスクベースで利用範囲を決める。",pf:"非公表（Google Workspaceなどと連携）",fig:"「月間約1,600時間以上の工数を削減することを見込み」（見込み）。",why:"人事でAIを使うときの統制の決め方が具体的で、データガバナンスの設計に使える。",src:[["LINEヤフー 2026年2月","https://www.lycorp.co.jp/ja/news/release/020104/"]]}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tb=document.querySelector('#t tbody'),cnt=document.getElementById('cnt');
+let f={area:"",reg:""},sk="rank",dir=1;
+const draw=()=>{
+ const rows=D.filter(r=>(!f.area||r.area===f.area)&&(!f.reg||r.reg===f.reg)).sort((a,b)=>{const x=a[sk],y=b[sk];const v=typeof x==="number"?x-y:String(x).localeCompare(String(y),"ja");return (v||a.rank-b.rank)*dir});
+ tb.innerHTML=rows.map(r=>`<tr class="${r.rank<=3?'top':''}"><td class="rk"><span>${r.rank}</span></td><td class="co"><b>${e(r.co)}</b><small>${e(r.c)}</small></td><td>${e(r.area)}</td><td><span class="dots" aria-label="5段階中${r.score}">${'●'.repeat(r.score)}${'○'.repeat(5-r.score)}</span></td><td class="what">${e(r.what)}</td><td>${e(r.pf)}</td><td class="fig">${e(r.fig)}</td><td class="why">${e(r.why)}</td><td>${r.src.map(s=>`<a href="${e(s[1])}" target="_blank" rel="noopener">${e(s[0])}</a>`).join('<br>')}</td></tr>`).join('');
+ cnt.textContent=`${rows.length}件を表示中`;
+};
+document.querySelectorAll('thead button').forEach(b=>b.addEventListener('click',()=>{
+ const k=b.dataset.k;
+ if(sk===k)dir=-dir;else{sk=k;dir=k==="score"?-1:1}
+ document.querySelectorAll('thead button').forEach(o=>o.removeAttribute('data-dir'));
+ b.dataset.dir=dir===1?'asc':'desc';draw();
+}));
+document.querySelectorAll('.ctl button').forEach(b=>b.addEventListener('click',()=>{
+ f[b.dataset.f]=b.dataset.v;
+ document.querySelectorAll(`.ctl button[data-f="${b.dataset.f}"]`).forEach(o=>o.setAttribute('aria-pressed',o===b?'true':'false'));
+ draw();
+}));
+draw();
+}
+</script>
+</body>
+</html>
